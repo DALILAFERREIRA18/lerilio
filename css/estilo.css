@@ -170,7 +170,7 @@ h1 { margin: 0; font-size: 1.5em; font-weight: 800; }
 
 .campo { display: flex; flex-direction: column; gap: 8px; }
 .campo label { font-size: 1.05em; font-weight: 800; }
-.campo input[type="text"], .campo input[type="time"] {
+.campo input[type="text"], .campo input[type="time"], .campo input[type="tel"] {
   min-height: 60px; padding: 0 18px; border: 2px solid var(--texto-secundario); border-radius: 14px;
   background: #FFFFFF; color: var(--texto); font: inherit; font-size: 1.1em;
 }
@@ -237,3 +237,21 @@ h1 { margin: 0; font-size: 1.5em; font-weight: 800; }
   min-height: 48px; padding: 0 16px; border: 2px solid #FFFFFF; border-radius: 12px;
   background: transparent; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer;
 }
+
+.cartao-titulo { margin: 0; font-size: 1.05em; font-weight: 800; }
+
+/* Emergência: o vermelho só aparece aqui (RN04) */
+.pagina-emergencia { background: var(--emergencia-fundo); }
+.emergencia-pergunta {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+}
+.emergencia-pergunta h1 { font-size: 1.6em; line-height: 1.2; overflow-wrap: anywhere; }
+.emergencia-pergunta h1:focus { outline: none; } /* recebe o foco só para o leitor de tela */
+.emergencia-pergunta p { margin: 0; white-space: pre-line; }
+.emergencia-icone {
+  width: 112px; height: 112px; border-radius: 56px; background: var(--emergencia);
+  display: flex; align-items: center; justify-content: center;
+}
+.numero-grande { font-size: 1.7em; font-weight: 800; }
+.botao-ligar { min-height: 76px; background: var(--emergencia); font-size: 1.35em; }
+.botao-samu { background: var(--superficie); color: var(--emergencia-texto); border: 3px solid var(--emergencia); }

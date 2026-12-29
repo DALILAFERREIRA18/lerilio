@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Lerílio — © 2026 Dalila Cristina Ferreira. Todos os direitos reservados. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergência — Lerílio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-emergencia">
+  <main class="tela">
+    <header class="topo"><a id="voltar" href="index.html" class="botao-voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar</a><button id="ouvir" type="button" class="botao-ouvir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>Ouvir</button></header>
+    <div id="leitura" class="emergencia-pergunta">
+      <div class="emergencia-icone"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></div>
+      <h1 id="titulo" tabindex="-1">Emergência</h1>
+      <p id="detalhe"></p>
+      <p id="numero" class="numero-grande" hidden></p>
+    </div>
+    <div id="acoes" class="acoes"></div>
+  </main>
+  <script type="module" src="js/pagina-emergencia.js"></script>
+</body>
+</html>

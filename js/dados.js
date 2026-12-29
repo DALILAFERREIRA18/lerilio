@@ -9,6 +9,7 @@ const CHAVE_REGISTROS = 'lerilio-registros';
 const CHAVE_ADIAMENTOS = 'lerilio-adiamentos';
 const CHAVE_CONFIG = 'lerilio-config';
 const CHAVE_NOME = 'lerilio-nome';
+const CHAVE_CONTATO = 'lerilio-contato';
 
 function ler(chave, padrao) {
   try {
@@ -178,4 +179,35 @@ export function nomeDaPessoa() {
   } catch (erro) {
     return '';
   }
+}
+
+// ---------- Contato de emergência (RF10) ----------
+
+// Deixa só os números e tira o 55 do Brasil ou o 0 do começo, se a pessoa digitou.
+// Devolve o telefone com DDD (10 ou 11 números), ou null se não for válido.
+export function limparTelefone(texto) {
+  let numeros = texto.replace(/\D/g, '');
+  if (numeros.length >= 12 && numeros.startsWith('55')) numeros = numeros.slice(2);
+  if (numeros.startsWith('0')) numeros = numeros.slice(1);
+  const celular = /^[1-9][1-9]9\d{8}$/;
+  const fixo = /^[1-9][1-9][2-5]\d{7}$/;
+  return celular.test(numeros) || fixo.test(numeros) ? numeros : null;
+}
+
+// "34999990000" → "(34) 99999-0000"
+export function telefoneTexto(numeros) {
+  const meio = numeros.length - 4;
+  return `(${numeros.slice(0, 2)}) ${numeros.slice(2, meio)}-${numeros.slice(meio)}`;
+}
+
+export function contatoDeEmergencia() {
+  return ler(CHAVE_CONTATO, null);
+}
+
+export function salvarContato({ nome, telefone }) {
+  return gravar(CHAVE_CONTATO, { nome: nome.trim(), telefone });
+}
+
+export function excluirContato() {
+  gravar(CHAVE_CONTATO, null);
 }
